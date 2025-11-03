@@ -1,0 +1,50 @@
+<header>
+  <h1>Carpool Mobile App Smoke Test</h1>
+  <p>Quick verification of backend and frontend integration status.</p>
+</header>
+
+<main>
+  <section id="status-check">
+    <h2>Backend API Connectivity</h2>
+    <button id="check-api-btn" aria-label="Check backend API connectivity">Check API Status</button>
+    <p id="api-status" role="status" aria-live="polite">Status: Not checked</p>
+  </section>
+
+  <section id="ui-render-check">
+    <h2>Basic UI Rendering</h2>
+    <p>If you can see this text, the UI is rendering correctly.</p>
+  </section>
+
+  <section id="additional-tests" hidden>
+    <h2>Additional Smoke Tests</h2>
+    <p>Future quick checks can be added here.</p>
+  </section>
+</main>
+
+<footer>
+  <small>© 2024 Carpool Mobile App - Smoke Test Interface</small>
+</footer>
+
+<script>
+  async function checkApiStatus() {
+    const statusEl = document.getElementById('api-status');
+    statusEl.textContent = 'Status: Checking...';
+    try {
+      const response = await fetch('/api/health');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (data.status === 'ok') {
+        statusEl.textContent = 'Status: Backend API is reachable and healthy.';
+        statusEl.style.color = 'green';
+      } else {
+        statusEl.textContent = 'Status: Backend API responded with unexpected status.';
+        statusEl.style.color = 'orange';
+      }
+    } catch (error) {
+      statusEl.textContent = `Status: Failed to reach backend API (${error.message}).`;
+      statusEl.style.color = 'red';
+    }
+  }
+
+  document.getElementById('check-api-btn').addEventListener('click', checkApiStatus);
+</script>

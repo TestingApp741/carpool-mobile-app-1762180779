@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc::27aba3920614bd02972784811ef76f2edded442f",
+      "path": "data/github:240035765/67bda286/app.py",
+      "language": "py",
+      "text": "from flask import Flask, jsonify, send_from_directory\nfrom flask_cors import CORS\nfrom pathlib import Path\nimport os\n\napp = Flask(__name__)\nCORS(app)  # Enable CORS for all routes\n\nBASE_DIR = Path(__file__).resolve().parent\n\n\n@app.route(\"/\")\ndef index():\n    \"\"\"\n    Serve the smoke-test HTML page to render the UI without requiring Flask static folders.\n    \"\"\"\n    return send_from_directory(BASE_DIR, \"test_index.html\")\n\n\n@app.route(\"/api/health\")\ndef health():\n    \"\"\"\n    Health check endpoint for automated monitoring.\n    Returns a simple JSON indicating the service status.\n    \"\"\"\n    return jsonify({\"status\": \"ok\"})\n\n\nif __name__ == \"__main__\":\n    host = os.getenv(\"CARPOOL_APP_HOST\", \"localhost\")\n    port = int(os.getenv(\"CARPOOL_APP_PORT\", 7182))\n    app.run(host=host, port=port)",
+      "updated_at": "2025-11-03T14:39:14.246639+00:00"
+    },
+    {
+      "doc_id": "doc::5fc5a61f74b1a815d11dae1fb3f406ee1c17a967",
+      "path": "data/github:240035765/67bda286/test_index.html",
+      "language": "html",
+      "text": "<header>\n  <h1>Carpool Mobile App Smoke Test</h1>\n  <p>Quick verification of backend and frontend integration status.</p>\n</header>\n\n<main>\n  <section id=\"status-check\">\n    <h2>Backend API Connectivity</h2>\n    <button id=\"check-api-btn\" aria-label=\"Check backend API connectivity\">Check API Status</button>\n    <p id=\"api-status\" role=\"status\" aria-live=\"polite\">Status: Not checked</p>\n  </section>\n\n  <section id=\"ui-render-check\">\n    <h2>Basic UI Rendering</h2>\n    <p>If you can see this text, the UI is rendering correctly.</p>\n  </section>\n\n  <section id=\"additional-tests\" hidden>\n    <h2>Additional Smoke Tests</h2>\n    <p>Future quick checks can be added here.</p>\n  </section>\n</main>\n\n<footer>\n  <small>© 2024 Carpool Mobile App - Smoke Test Interface</small>\n</footer>\n\n<script>\n  async function checkApiStatus() {\n    const statusEl = document.getElementById('api-status');\n    statusEl.textContent = 'Status: Checking...';\n    try {\n      const response = await fetch('/api/health');\n      if (!response.ok) throw new Error(`HTTP ${response.status}`);\n      const data = await response.json();\n      if (data.status === 'ok') {\n        statusEl.textContent = 'Status: Backend API is reachable and healthy.';\n        statusEl.style.color = 'green';\n      } else {\n        statusEl.textContent = 'Status: Backend API responded with unexpected status.';\n        statusEl.style.color = 'orange';\n      }\n    } catch (error) {\n      statusEl.textContent = `Status: Failed to reach backend API (${error.message}).`;\n      statusEl.style.color = 'red';\n    }\n  }\n\n  document.getElementById('check-api-btn').addEventListener('click', checkApiStatus);\n</script>",
+      "updated_at": "2025-11-03T14:39:32.895589+00:00"
+    }
+  ]
+}
